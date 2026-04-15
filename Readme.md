@@ -16,14 +16,14 @@ Menggabungkan semua konsep OOP yang sudah dipelajari:
 
 ```
 employee/
-├── model/                         # Abstract superclass (Abstraction)
+├── manager/                         # Encapsulation + CRUD logic
+│   └── EmployeeManager.java
+├── model/                          # Abstract superclass (Abstraction)
 │   └── Employee.java
 ├── role/                          # Inheritance + Polymorphism
 │   ├── Manager.java
 │   ├── Developer.java
 │   └── Intern.java
-├── manager/                       # Encapsulation + CRUD logic
-│   └── EmployeeManager.java
 └── MainEmployee.java              # Demo penggunaan semua konsep
 ```
 
