@@ -150,5 +150,5 @@ new Intern("EMP-004", "Siti Rahma", "siti@company.com", "Universitas Brawijaya",
 javac -d out $(find src -name "*.java")
 
 # Jalankan program
-java -cp out StudyCase.employee.MainEmployee
+java MainEmployee.java
 ```
