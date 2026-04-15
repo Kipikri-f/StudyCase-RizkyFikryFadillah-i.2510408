@@ -1,18 +1,18 @@
 # Study Case: Employee Management System
 
-**Tema**  
-Sistem manajemen karyawan pada sebuah perusahaan yang mengelola berbagai jenis pegawai: Manager, Developer, dan Intern.
+**Theme**  
+An employee management system in a company that handles various types of employees: Manager, Developer, and Intern.
 
-**Tujuan pembelajaran**  
-Menggabungkan semua konsep OOP yang sudah dipelajari:
-- Class & Object
-- Encapsulation (data private + getter/setter + validasi)
-- Inheritance (superclass & subclass)
-- Polymorphism (method overriding + runtime polymorphism via reference superclass)
+**Learning Objectives**  
+Combine all OOP concepts that have been learned:
+- Class & Object  
+- Encapsulation (private data + getter/setter + validation)  
+- Inheritance (superclass & subclass)  
+- Polymorphism (method overriding + runtime polymorphism via superclass reference)  
 
 ---
 
-## Struktur Folder
+## Folder Structure
 
 ```
 employee/
@@ -20,79 +20,79 @@ employee/
 │   └── EmployeeManager.java
 ├── model/                          # Abstract superclass (Abstraction)
 │   └── Employee.java
-├── role/                          # Inheritance + Polymorphism
+├── role/                           # Inheritance + Polymorphism
 │   ├── Manager.java
 │   ├── Developer.java
 │   └── Intern.java
-└── MainEmployee.java              # Demo penggunaan semua konsep
+└── MainEmployee.java               # Demo of all concepts
 ```
 
 ---
 
-## Spesifikasi Detail
+## Detailed Specifications
 
-### 1. Abstract Class `Employee` (superclass)
+### 1. Abstract Class `Employee` (Superclass)
 
-- **Atribut** (protected):
+- **Attributes** (protected):
   - `String id`
   - `String name`
   - `String email`
   - `boolean isActive` (default = true)
 
 - **Constructor**:
-  - Menerima `id`, `name`, dan `email`
-  - Memanggil setter untuk `name` dan `email` agar validasi berjalan saat instansiasi
+  - Accepts `id`, `name`, and `email`
+  - Calls setters for `name` and `email` to ensure validation during instantiation
 
-- **Method**:
-  - `void activate()` → ubah `isActive` menjadi `true`
-  - `void deactivate()` → ubah `isActive` menjadi `false`
-  - `abstract String getRoleName()` → subclass wajib mengimplementasikan, mengembalikan nama role
-  - `abstract double calculateBonus(double baseSalary)` → subclass wajib mengimplementasikan, mengembalikan nominal bonus
-  - `void displayInfo()` → cetak id, name, email, role, dan status aktif (bisa di-override)
+- **Methods**:
+  - `void activate()` → set `isActive` to `true`
+  - `void deactivate()` → set `isActive` to `false`
+  - `abstract String getRoleName()` → must be implemented by subclass, returns role name
+  - `abstract double calculateBonus(double baseSalary)` → must be implemented by subclass, returns bonus amount
+  - `void displayInfo()` → display id, name, email, role, and active status (can be overridden)
 
-- **Setter dengan validasi**:
-  - `setName(String name)` → jika name kosong/null → throw `IllegalArgumentException`
-  - `setEmail(String email)` → jika email tidak mengandung `@` → throw `IllegalArgumentException`
+- **Setter with validation**:
+  - `setName(String name)` → if null/empty → throw `IllegalArgumentException`
+  - `setEmail(String email)` → if email does not contain `@` → throw `IllegalArgumentException`
 
 ---
 
-### 2. Subclass (Inheritance + Polymorphism)
+### 2. Subclasses (Inheritance + Polymorphism)
 
-| Class       | Atribut tambahan              | Bonus               | Override `displayInfo()` tambahan     |
-|-------------|-------------------------------|---------------------|---------------------------------------|
-| `Manager`   | `String department`           | 20% dari base salary | Tampilkan department                 |
-| `Developer` | `String programmingLanguage`  | 15% dari base salary | Tampilkan programming language       |
-| `Intern`    | `String university`, `int durationMonths` | 5% dari base salary | Tampilkan university & durasi bulan |
+| Class       | Additional Attributes         | Bonus                     | Extra Override in `displayInfo()` |
+|-------------|------------------------------|---------------------------|-----------------------------------|
+| `Manager`   | `String department`          | 20% of base salary        | Show department                   |
+| `Developer` | `String programmingLanguage` | 15% of base salary        | Show programming language         |
+| `Intern`    | `String university`, `int durationMonths` | 5% of base salary | Show university & duration        |
 
-> **Catatan `Intern`:** `durationMonths` divalidasi di setter — jika nilai di luar range 1–12, akan throw `IllegalArgumentException`.
+> **Note for `Intern`:** `durationMonths` must be validated in setter — if outside 1–12 → throw `IllegalArgumentException`.
 
 ---
 
 ### 3. Class `EmployeeManager` (Encapsulation + CRUD)
 
-Mengelola koleksi employee menggunakan array statis berkapasitas maksimal 50 data.
+Manages employee collection using a static array with a maximum capacity of 50.
 
-- **Atribut private**:
-  - `Employee[] employeeList` — array penyimpan semua employee
-  - `int count` — jumlah employee yang terdaftar saat ini
-  - `int MAX_CAPACITY = 50` — kapasitas maksimal
+- **Private attributes**:
+  - `Employee[] employeeList` — storage array
+  - `int count` — current number of employees
+  - `int MAX_CAPACITY = 50`
 
-- **Method penting**:
+- **Key methods**:
 
-  | Method | Fungsi |
-  |--------|--------|
-  | `addEmployee(Employee emp)` | Menambahkan employee baru; cek duplikasi ID sebelum menambah |
-  | `findById(String id)` | Mencari dan mengembalikan employee berdasarkan ID (case-insensitive) |
-  | `removeEmployee(String id)` | Menghapus employee berdasarkan ID; menggeser elemen array ke kiri |
-  | `displayAll()` | Menampilkan semua employee beserta detailnya |
-  | `displayByRole(String roleName)` | Menampilkan employee yang difilter berdasarkan nama role |
-  | `displayBonus(String id, double baseSalary)` | Menampilkan hasil kalkulasi bonus untuk employee tertentu |
+| Method | Function |
+|--------|--------|
+| `addEmployee(Employee emp)` | Add new employee; check duplicate ID |
+| `findById(String id)` | Find employee by ID (case-insensitive) |
+| `removeEmployee(String id)` | Remove employee and shift array |
+| `displayAll()` | Display all employees |
+| `displayByRole(String roleName)` | Filter employees by role |
+| `displayBonus(String id, double baseSalary)` | Show calculated bonus |
 
 ---
 
-### 4. Di `MainEmployee.java` (Demo)
+### 4. In `MainEmployee.java` (Demo)
 
-**Data sample yang sudah di-preload:**
+**Preloaded sample data:**
 
 ```java
 new Manager("EMP-001", "Budi Santoso", "budi@company.com", "Engineering")
@@ -101,7 +101,9 @@ new Developer("EMP-003", "Andi Nugroho", "andi@company.com", "Python")
 new Intern("EMP-004", "Siti Rahma", "siti@company.com", "Universitas Brawijaya", 6)
 ```
 
-**Menu yang tersedia:**
+---
+
+### Available Menu
 
 ```
 === MAIN MENU ===
@@ -114,41 +116,50 @@ new Intern("EMP-004", "Siti Rahma", "siti@company.com", "Universitas Brawijaya",
 0. Exit
 ```
 
-**Alur Add Employee (Menu 2):**
-1. User memilih role terlebih dahulu (Manager / Developer / Intern)
-2. Input field umum: ID, Name, Email
-3. Input field tambahan sesuai role yang dipilih
-4. Validasi dijalankan otomatis via setter di constructor
+---
 
-**Alur Remove Employee (Menu 4):**
-1. Semua employee ditampilkan terlebih dahulu
-2. User memasukkan ID yang ingin dihapus
-3. Konfirmasi `(y/n)` sebelum eksekusi penghapusan
+### Add Employee Flow (Menu 2)
 
-**Alur Calculate Bonus (Menu 6):**
-1. User memasukkan ID employee
-2. User memasukkan base salary
-3. Sistem menghitung bonus berdasarkan persentase role masing-masing
+1. User selects role first (Manager / Developer / Intern)  
+2. Input general fields: ID, Name, Email  
+3. Input additional fields based on role  
+4. Validation runs automatically via setter in constructor  
 
 ---
 
-## Konsep OOP yang Diimplementasikan
+### Remove Employee Flow (Menu 4)
 
-| Konsep | Implementasi dalam Program |
-|--------|---------------------------|
-| **Encapsulation** | Atribut `id`, `name`, `email` bersifat `protected` dengan setter bervalidasi; `EmployeeManager` menyembunyikan array internal sepenuhnya |
-| **Inheritance** | `Manager`, `Developer`, dan `Intern` semuanya `extends Employee` dan mewarisi semua atribut serta method dasar |
-| **Polymorphism** | `getRoleName()` dan `calculateBonus()` di-override berbeda di tiap subclass; `displayAll()` memanggil `displayInfo()` via reference tipe `Employee[]` |
-| **Abstraction** | `Employee` adalah `abstract class` — tidak bisa diinstansiasi langsung; memaksa subclass mengimplementasikan `getRoleName()` dan `calculateBonus()` |
+1. Display all employees  
+2. User inputs ID to remove  
+3. Confirmation `(y/n)` before deletion  
 
 ---
 
-## Cara Kompilasi & Menjalankan
+### Calculate Bonus Flow (Menu 6)
+
+1. Input employee ID  
+2. Input base salary  
+3. System calculates bonus based on role percentage  
+
+---
+
+## OOP Concepts Implemented
+
+| Concept | Implementation |
+|--------|--------------|
+| **Encapsulation** | Protected attributes with validated setters; `EmployeeManager` hides internal array |
+| **Inheritance** | `Manager`, `Developer`, `Intern` extend `Employee` |
+| **Polymorphism** | `getRoleName()` and `calculateBonus()` overridden; `displayInfo()` called via `Employee[]` reference |
+| **Abstraction** | `Employee` is abstract; cannot be instantiated directly |
+
+---
+
+## Compile & Run
 
 ```bash
-# Kompilasi semua file Java
+# Compile all Java files
 javac -d out $(find src -name "*.java")
 
-# Jalankan program
+# Run program
 java MainEmployee.java
 ```
